@@ -110,13 +110,35 @@ def seed_data():
             if dept:
                 db.session.add(Doctor(name=name, specialty=specialty, department_id=dept.id))
         db.session.commit()
-   if not User.query.filter_by(email="admin@gmail.com").first():
-    db.session.add(User(
-        name="Administrator",
-        email="admin@gmail.com",
-        password_hash=generate_password_hash("admin123"),
-        role="admin"
-    ))
+    # Create or update the administrator account.
+    # Set ADMIN_EMAIL and ADMIN_PASSWORD in Render Environment for production.
+    admin_email = os.environ.get("ADMIN_EMAIL", "admin@gmail.com").strip().lower()
+    admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
+
+    admin_user = User.query.filter_by(role="admin").first()
+    email_owner = User.query.filter_by(email=admin_email).first()
+
+    if email_owner and email_owner.role != "admin":
+        raise RuntimeError(
+            "ADMIN_EMAIL is already used by a non-admin account. Choose another admin email."
+        )
+
+    if admin_user:
+        admin_user.name = "Administrator"
+        admin_user.email = admin_email
+        admin_user.password_hash = generate_password_hash(admin_password)
+    elif email_owner:
+        email_owner.name = "Administrator"
+        email_owner.password_hash = generate_password_hash(admin_password)
+        email_owner.role = "admin"
+    else:
+        db.session.add(User(
+            name="Administrator",
+            email=admin_email,
+            password_hash=generate_password_hash(admin_password),
+            role="admin"
+        ))
+
     db.session.commit()
 
 def login_required(fn):
