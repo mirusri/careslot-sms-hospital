@@ -110,10 +110,14 @@ def seed_data():
             if dept:
                 db.session.add(Doctor(name=name, specialty=specialty, department_id=dept.id))
         db.session.commit()
-    if not User.query.filter_by(email="admin@careslot.demo").first():
-        db.session.add(User(name="Demo Administrator", email="admin@careslot.demo",
-                            password_hash=generate_password_hash("CareSlotDemo123!"), role="admin"))
-        db.session.commit()
+   if not User.query.filter_by(role="admin").first():
+    db.session.add(User(
+        name="Administrator",
+        email="admin@gmail.com",
+        password_hash=generate_password_hash("admin123"),
+        role="admin"
+    ))
+    db.session.commit()
 
 def login_required(fn):
     @wraps(fn)
