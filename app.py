@@ -3,15 +3,31 @@ from datetime import datetime, date, time
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-demo-secret")
-db_url = os.environ.get("DATABASE_URL", "sqlite:///careslot_sms.db")
+db_url = os.environ.get("DATABASE_URL", "sqlite:///careslot_sms.db").strip()
+
+# Render PostgreSQL compatibility
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+if db_url.startswith("postgresql://"):
+    db_url = db_url.replace(
+        "postgresql://", "postgresql+psycopg2://", 1
+    )
+
+# MySQL compatibility (if used)
 if db_url.startswith("mysql://"):
     db_url = db_url.replace("mysql://", "mysql+pymysql://", 1)
+
 app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True,
+    "pool_recycle": 300,
+}
 db = SQLAlchemy(app)
 
 class Department(db.Model):
@@ -225,7 +241,13 @@ def update_appointment(appointment_id, status):
 
 @app.route("/health")
 def health():
-    return {"status": "ok"}
+    try:
+        db.session.execute(text("SELECT 1"))
+        return {"status": "ok", "database": "connected"}, 200
+    except Exception:
+        db.session.rollback()
+        app.logger.exception("Database health check failed")
+        return {"status": "error", "database": "disconnected"}, 503
 
 with app.app_context():
     db.create_all()
