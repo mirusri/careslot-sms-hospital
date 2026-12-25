@@ -110,7 +110,7 @@ def seed_data():
             if dept:
                 db.session.add(Doctor(name=name, specialty=specialty, department_id=dept.id))
         db.session.commit()
-   if not User.query.filter_by(role="admin").first():
+   if not User.query.filter_by(email="admin@gmail.com").first():
     db.session.add(User(
         name="Administrator",
         email="admin@gmail.com",
