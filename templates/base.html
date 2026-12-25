@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CareSlot | SMS Hospital{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brandmark">+</span><span>CareSlot<small>SMS Hospital Portal</small></span></a>
+<nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('departments') }}">Departments</a><a href="{{ url_for('doctors') }}">Doctors</a>
+{% if session.get('user_id') %}<a href="{{ url_for('my_appointments') }}">My Appointments</a>{% if session.get('role')=='admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}<a href="{{ url_for('logout') }}">Logout</a>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a class="navbutton" href="{{ url_for('register') }}">Register</a>{% endif %}</nav></header>
+<div class="layout"><aside class="sidebar"><div class="side-label">MENU</div>
+<a href="{{ url_for('index') }}">▦ <span>Dashboard</span></a><a href="{{ url_for('departments') }}">✚ <span>Departments</span></a><a href="{{ url_for('doctors') }}">♙ <span>Doctors</span></a>
+<a href="{{ url_for('book') }}">＋ <span>Book appointment</span></a>
+{% if session.get('user_id') %}<a href="{{ url_for('my_appointments') }}">▤ <span>My appointments</span></a>{% endif %}
+{% if session.get('role')=='admin' %}<a href="{{ url_for('admin') }}">⚙ <span>Admin panel</span></a>{% endif %}
+<div class="sidebar-note"><b>Need urgent care?</b><p>For emergencies, contact the hospital directly or local emergency services. Do not rely on this demo portal.</p><a href="tel:+918883055555">Call helpline</a></div>
+</aside><main class="main">
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>CareSlot student project · Not an official hospital booking channel · Verify details with SMS Hospitals.</footer>
+</main></div></body></html>
