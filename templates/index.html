@@ -1,10 +1,145 @@
-{% extends "base.html" %}{% block content %}
-<section class="hero"><div><span class="eyebrow">HOSPITAL APPOINTMENT PORTAL</span><h1>Senthil Multi-Speciality<br>Hospital</h1><p>CareSlot brings hospital information, doctor directory and appointment requests into one simple place.</p><div class="actions"><a class="btn primary" href="{{ url_for('book') }}">Book an appointment</a><a class="btn light" href="{{ url_for('doctors') }}">Find a doctor</a></div></div><div class="hero-card"><div class="plus-circle">✚</div><h3>SMS Hospitals</h3><p>547, Perundurai Road<br>Erode – 638011, Tamil Nadu</p><a href="tel:04242260375">(0424) 2260375</a><br><a href="tel:+918883055555">+91 88830 55555</a></div></section>
-<div class="notice"><b>Information notice:</b> This is an independent student demonstration, not the hospital's official website. Doctor schedules, fees and slot availability must be confirmed with the hospital.</div>
-<div class="section-head"><div><span class="eyebrow">EXPLORE CARE</span><h2>Our departments</h2></div><a href="{{ url_for('departments') }}">View all →</a></div>
-<div class="cards">{% for d in departments[:6] %}<article class="card"><div class="iconbox">✚</div><h3>{{ d.name }}</h3><p>{{ d.description }}</p></article>{% endfor %}</div>
-<div class="section-head"><div><span class="eyebrow">CONSULTANTS</span><h2>Doctor directory</h2></div><a href="{{ url_for('doctors') }}">View all →</a></div>
-<div class="cards">{% for d in doctors[:4] %}<article class="card doctor"><div class="avatar">{{ d.name.split(' ')[1][0] if d.name.split()|length>1 else 'D' }}</div><h3>{{ d.name }}</h3><p>{{ d.specialty }}</p><small>{{ d.department.name }}</small></article>{% endfor %}</div>
-<div class="section-head"><div><span class="eyebrow">HOSPITAL SERVICES</span><h2>Facilities</h2></div></div><div class="facility-grid">{% for f in facilities %}<div>✓ {{ f }}</div>{% endfor %}</div>
-<section class="contact"><div><span class="eyebrow">CONTACT</span><h2>Hospital contact information</h2><p>547, Perundurai Road, Erode – 638011, Tamil Nadu, India</p></div><div><b>Appointments</b><p>(0424) 2260375 / 376 / 377</p><b>24-hour helpline</b><p>+91 88830 55555</p><b>Email</b><p>smshospital_erode@yahoo.co.in</p><a href="https://smshospitals.in/" target="_blank" rel="noopener">Official hospital website ↗</a></div></section>
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero reveal">
+    <div class="hero-content">
+        <div class="eyebrow">HOSPITAL APPOINTMENT PORTAL</div>
+
+        <h1>Senthil Multi-Speciality Hospital</h1>
+
+        <p>
+            CareSlot brings hospital information, doctor directory and
+            appointment requests into one simple place.
+        </p>
+
+        <div class="actions">
+            <a href="{{ url_for('book') }}" class="btn primary">
+                Book an appointment
+            </a>
+
+            <a href="{{ url_for('doctors') }}" class="btn light">
+                Find a doctor
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-card glass-card">
+        <div class="medical-emblem">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M50 7 86 20V48C86 70 72 86 50 94 28 86 14 70 14 48V20Z"
+                      fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M50 29V69M30 49H70"
+                      stroke="currentColor" stroke-width="8"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h3>SMS Hospitals</h3>
+
+        <p>547, Perundurai Road</p>
+        <p>Erode – 638011, Tamil Nadu</p>
+
+        <a href="tel:04242260375">(0424) 2260375</a>
+        <a href="tel:+918883055555">+91 88830 55555</a>
+    </div>
+</section>
+
+<section class="section-block reveal">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">EXPLORE CARE</div>
+            <h2>Our departments</h2>
+        </div>
+
+        <a href="{{ url_for('departments') }}" class="view-link">
+            View all →
+        </a>
+    </div>
+
+    <div class="cards">
+        {% for d in departments[:6] %}
+        <div class="card hover-card">
+            <div class="iconbox medical-icon">✚</div>
+            <h3>{{ d.name }}</h3>
+            <p>{{ d.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block reveal">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">CONSULTANTS</div>
+            <h2>Doctor directory</h2>
+        </div>
+
+        <a href="{{ url_for('doctors') }}" class="view-link">
+            View all →
+        </a>
+    </div>
+
+    <div class="cards">
+        {% for d in doctors[:4] %}
+        <div class="card hover-card doctor">
+            <div class="avatar">
+                {{ d.name.split(' ')[1][0] if d.name.split()|length>1 else 'D' }}
+            </div>
+
+            <h3>{{ d.name }}</h3>
+            <p>{{ d.specialty }}</p>
+            <small>{{ d.department.name }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block reveal">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">HOSPITAL SERVICES</div>
+            <h2>Facilities</h2>
+        </div>
+    </div>
+
+    <div class="facility-grid">
+        {% for f in facilities %}
+        <div class="facility-item">
+            <span class="facility-check">✓</span>
+            {{ f }}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="contact reveal">
+    <div>
+        <div class="eyebrow">CONTACT</div>
+        <h2>Hospital contact information</h2>
+        <p>547, Perundurai Road, Erode – 638011, Tamil Nadu, India</p>
+    </div>
+
+    <div class="contact-details">
+        <div>
+            <strong>Appointments</strong>
+            <p>(0424) 2260375 / 376 / 377</p>
+        </div>
+
+        <div>
+            <strong>24-hour helpline</strong>
+            <p>+91 88830 55555</p>
+        </div>
+
+        <div>
+            <strong>Email</strong>
+            <p>smshospital_erode@yahoo.co.in</p>
+        </div>
+
+        <a href="https://smshospitals.in/" target="_blank" rel="noopener">
+            Official hospital website ↗
+        </a>
+    </div>
+</section>
+
 {% endblock %}
