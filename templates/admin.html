@@ -1,1 +1,106 @@
-{% extends "base.html" %}{% block content %}<div class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Admin dashboard</h1><p>Review appointment requests and update their status.</p></div><div class="stats"><div><small>Departments</small><b>{{ departments }}</b></div><div><small>Doctors</small><b>{{ doctors }}</b></div><div><small>Registered demo patients</small><b>{{ patients }}</b></div><div><small>Appointment requests</small><b>{{ appointments|length }}</b></div></div><h2>Appointment requests</h2>{% if appointments %}<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Preferred time</th><th>Status / action</th></tr></thead><tbody>{% for a in appointments %}<tr><td>{{ a.patient.name }}<small>{{ a.patient.email }}</small></td><td>{{ a.doctor.name }}</td><td>{{ a.visit_date }}</td><td>{{ a.visit_time }}</td><td><span class="status">{{ a.status }}</span><div class="inline-actions">{% for s in ['Confirmed','Cancelled','Completed'] %}<form method="post" action="{{ url_for('update_appointment', appointment_id=a.id, status=s) }}"><button class="mini">{{ s }}</button></form>{% endfor %}</div></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No appointment requests yet.</div>{% endif %}{% endblock %}
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading reveal">
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Admin dashboard</h1>
+    <p>Review appointment requests and update their status.</p>
+</div>
+
+<section class="stats reveal">
+
+    <div class="stat-card">
+        <small>Departments</small>
+        <b>{{ departments }}</b>
+        <span class="stat-decoration">✚</span>
+    </div>
+
+    <div class="stat-card">
+        <small>Doctors</small>
+        <b>{{ doctors }}</b>
+        <span class="stat-decoration">♙</span>
+    </div>
+
+    <div class="stat-card">
+        <small>Registered patients</small>
+        <b>{{ patients }}</b>
+        <span class="stat-decoration">◉</span>
+    </div>
+
+    <div class="stat-card">
+        <small>Appointment requests</small>
+        <b>{{ appointments|length }}</b>
+        <span class="stat-decoration">▤</span>
+    </div>
+
+</section>
+
+<section class="section-block reveal">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">MANAGEMENT</div>
+            <h2>Appointment requests</h2>
+        </div>
+    </div>
+
+    {% if appointments %}
+
+    <div class="table-wrap glass-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Preferred time</th>
+                    <th>Status / action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in appointments %}
+                <tr>
+                    <td>
+                        <strong>{{ a.patient.name }}</strong>
+                        <small>{{ a.patient.email }}</small>
+                    </td>
+
+                    <td>{{ a.doctor.name }}</td>
+
+                    <td>{{ a.visit_date }}</td>
+
+                    <td>{{ a.visit_time }}</td>
+
+                    <td>
+                        <span class="status {{ a.status|lower }}">
+                            {{ a.status }}
+                        </span>
+
+                        <div class="inline-actions">
+                            {% for s in ['Confirmed','Cancelled','Completed'] %}
+                            <form method="POST"
+                                  action="{{ url_for('update_appointment', appointment_id=a.id, status=s) }}">
+                                <button type="submit" class="mini">
+                                    {{ s }}
+                                </button>
+                            </form>
+                            {% endfor %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        No appointment requests yet.
+    </div>
+
+    {% endif %}
+</section>
+
+{% endblock %}
